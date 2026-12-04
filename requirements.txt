@@ -1,0 +1,28 @@
+# Material de la asignatura.
+# torch va fijado: 2.13.0 es la versión con que se ejecutaron y verificaron los solucionarios del
+# curso (02-12-2026; la vigente en PyPI ese día era 2.15.0). Si la estación GPU del TAITE 9 trae
+# otra compilación CUDA de la misma versión, instálala con el índice de PyTorch que corresponda,
+# sin cambiar el número.
+torch==2.13.0
+numpy>=1.26
+pillow>=10.0
+# FID de la EP2 (Anexo 1_EP2_TLY1104): la misma implementación y versión para todo el curso.
+# Requiere torchvision; la que corresponde a torch 2.13.0 es la 0.28.0.
+pytorch-fid==0.3.0
+torchvision==0.28.0
+# Cuadernos de las guías (.ipynb) y sus bibliotecas: sin Jupyter no se abre ningún cuaderno;
+# pandas y matplotlib los usan las series de tiempo de EA2 y todos los gráficos; SciPy, los
+# intervalos de confianza de EA3 (verificación de laboratorios del 03-12-2026).
+jupyterlab>=4.0
+ipykernel>=6.0
+matplotlib>=3.8
+pandas>=2.1
+scipy>=1.11
+# Opcional (EA3): si está instalado, los entornos de la EP3 se registran en Gymnasium y pasan check_env.
+# gymnasium>=1.0
+# Opcional: si está instalado, las métricas se registran también en TensorBoard.
+# tensorboard>=2.15
+#
+# Reproducibilidad: antes de la primera corrida guarda las versiones exactas con
+#   pip freeze > bitacora/entorno.txt
+# y versiona ese archivo junto con la bitácora.

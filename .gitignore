@@ -1,0 +1,8 @@
+# Corridas, checkpoints y datos no se versionan: pesan y se regeneran.
+runs/
+checkpoints/
+datos/*
+!datos/LEEME.md
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
