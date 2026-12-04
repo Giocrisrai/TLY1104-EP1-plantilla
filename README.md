@@ -26,7 +26,8 @@ runs/               una carpeta por corrida (NO se versiona)
 
 ## Cómo se usa
 
-**Tu repositorio.** En la página de esta plantilla en GitHub, pulsa *Use this template → Create a
+**Tu repositorio.** En la página de esta plantilla en GitHub
+(<https://github.com/Giocrisrai/TLY1104-EP1-plantilla>), pulsa *Use this template → Create a
 new repository*, déjalo **privado** y agrega a tu docente como colaborador (*Settings →
 Collaborators*). En el AVA entregas el enlace a tu commit final. Necesitas una cuenta de GitHub
 (es gratuita).
