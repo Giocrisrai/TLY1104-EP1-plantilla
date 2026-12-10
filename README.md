@@ -63,3 +63,9 @@ instalado, `tensorboard --logdir runs` muestra las curvas; si no, todo queda en
 
 - **PSNR** = 10·log10(1/ECM), ECM sobre todos los píxeles de validación, imágenes en [0, 1].
 - **IoU** por clase acumulado sobre todos los píxeles de validación; IoU medio = media simple.
+
+## Licencias
+
+- Material (texto, configuraciones, documentación): [CC BY-NC-SA 4.0](LICENSE).
+- Código (`src/`, `scripts/`): [MIT](LICENSE-CODE).
+- Datos: no se versionan; cada conjunto conserva su licencia original (ver [`datos/LEEME.md`](datos/LEEME.md)).
