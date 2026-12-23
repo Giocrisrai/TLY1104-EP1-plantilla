@@ -1,0 +1,48 @@
+name: Plantilla
+
+# Comprueba la plantilla del curso, no las entregas: en los repositorios creados con
+# "Use this template" no corre, para no gastar los minutos de los estudiantes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plantilla:
+    if: github.repository == 'Giocrisrai/TLY1104-EP1-plantilla'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Instalar (torch solo CPU, la versión de requirements.txt)
+        run: |
+          pip install -q "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "numpy>=1.26" "pillow>=10.0"
+      - name: Datos sintéticos y métricas de la pauta
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import math, torch
+          from tly1104 import datos, metricas
+          ent, val = datos.imagenes_vae("", sinteticos=True)
+          assert ent[0][0].shape == (1, 28, 28) and len(val) == 56
+          x, y = datos.segmentacion("", sinteticos=True)[0][0]
+          assert x.shape == (3, 32, 32) and y.shape == (32, 32)
+          assert math.isclose(metricas.psnr_desde_ecm(0.01), 20.0)
+          conf = metricas.matriz_confusion(torch.tensor([0, 0, 1, 1]), torch.tensor([0, 1, 1, 1]), 3)
+          ious = metricas.iou_por_clase(conf)
+          assert math.isclose(ious[0], 1 / 2) and math.isclose(ious[1], 2 / 3) and math.isnan(ious[2])
+          assert math.isclose(metricas.iou_medio(ious), 7 / 12)
+          PY
+      - name: Sin completar, la prueba de humo dice qué falta (y no hay solución publicada)
+        run: |
+          if python scripts/probar_humo.py > salida.txt; then echo "Los modelos ya están resueltos en la plantilla"; exit 1; fi
+          cat salida.txt
+          grep -q "FALTA vae: TODO" salida.txt
+          grep -q "FALTA fcn: TODO" salida.txt
