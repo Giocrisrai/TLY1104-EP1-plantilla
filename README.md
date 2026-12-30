@@ -2,6 +2,10 @@ Material de la asignatura.
 
 # TLY1104 · EA1 — Repositorio plantilla (VAE y FCN)
 
+> **English summary.** Repository template for the first assignment of an advanced machine learning course (TLY1104) at Duoc UC. It provides a traceable training script that can resume a run and reproduce it, the grading metrics (PSNR and IoU) and data loading. Students build the two models themselves: a variational autoencoder and a segmentation network. The rest of this document is in Spanish.
+>
+> **[Watch the explainer video](https://giocrisrai.github.io/TLY1104-EP1-plantilla/)** (90 seconds, in English, no sound).
+
 Repositorio plantilla de GitHub para la Experiencia de Aprendizaje 1 y la EP1 de
 Técnicas avanzadas de Machine Learning II. Trae el script de entrenamiento con corrida trazable,
 las métricas de la pauta y la carga de datos. **Los modelos los construyes tú**: `src/tly1104/modelos.py`
@@ -22,6 +26,7 @@ scripts/
 bitacora/BITACORA.md  una fila por corrida (se versiona)
 datos/              los conjuntos de la evaluación (NO se versionan; ver datos/LEEME.md)
 runs/               una carpeta por corrida (NO se versiona)
+video/              genera el video de presentación del curso; en tu copia puedes borrarla
 ```
 
 ## Cómo se usa

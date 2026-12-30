@@ -1,0 +1,86 @@
+{
+  "scenes": [
+    {
+      "kind": "title",
+      "seconds": 5,
+      "title": "Train a model, and prove you did",
+      "lead": "A starting point for deep learning assignments: drawing images and reading maps from above."
+    },
+    {
+      "seconds": 11,
+      "title": "It tells you what is still missing",
+      "terminal": [
+        {
+          "cmd": "python scripts/probar_humo.py",
+          "expect": "FALTA fcn: TODO",
+          "exit": 1
+        }
+      ],
+      "caption": "The two models are left empty on purpose: students build them. FALTA means “missing” in Spanish."
+    },
+    {
+      "seconds": 18,
+      "title": "Stop today, continue tomorrow, get the same numbers",
+      "from": "resume",
+      "caption": "Real runs of the template’s training script with a tiny stand-in model. The blue mark shows where each run stopped. A good checkpoint also saves the random state."
+    },
+    {
+      "seconds": 13,
+      "title": "Ten decibels less, ten times more error",
+      "from": "psnr",
+      "caption": "PSNR measures how close a picture is to the original, from its mean squared error. Our own test image, scored with the template’s code."
+    },
+    {
+      "seconds": 16,
+      "title": "90% of pixels right, and no roads at all",
+      "from": "iou",
+      "caption": "An invented map. IoU scores each kind of land separately: 1 is perfect, 0 means the model never found it."
+    },
+    {
+      "seconds": 11,
+      "title": "Every result has its evidence",
+      "rows": [
+        [
+          "config.json",
+          "The exact settings that started the run"
+        ],
+        [
+          "metricas.csv",
+          "One line of results for every epoch"
+        ],
+        [
+          "checkpoint.pt",
+          "Everything needed to continue the run"
+        ],
+        [
+          "BITACORA.md",
+          "The student’s diary: what changed, why, and what happened"
+        ]
+      ]
+    },
+    {
+      "seconds": 10,
+      "title": "Start your own copy",
+      "rows": [
+        [
+          "On GitHub",
+          "Use this template, then Create a new repository"
+        ],
+        [
+          "Install",
+          "pip install -r requirements.txt"
+        ],
+        [
+          "Check",
+          "python scripts/probar_humo.py"
+        ]
+      ]
+    },
+    {
+      "kind": "title",
+      "seconds": 6,
+      "title": "Try it yourself",
+      "lead": "github.com/Giocrisrai/TLY1104-EP1-plantilla\nGiocrisrai Godoy, professor at Duoc UC and AI Engineer"
+    }
+  ]
+}
